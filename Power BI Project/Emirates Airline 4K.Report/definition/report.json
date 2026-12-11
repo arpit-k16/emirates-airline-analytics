@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "Fluent2-CY26SU11",
+      "reportVersionAtImport": {
+        "visual": "2.15.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Emirates.json",
+      "reportVersionAtImport": {
+        "visual": "2.15.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "Fluent2-CY26SU11",
+          "path": "BaseThemes/Fluent2-CY26SU11.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "Emirates.json",
+          "path": "Emirates.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "emirates-logo.png",
+          "path": "emirates-logo.png",
+          "type": "Image"
+        },
+        {
+          "name": "fleet-a380-800.jpg",
+          "path": "fleet-a380-800.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "fleet-777-300er.jpg",
+          "path": "fleet-777-300er.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "fleet-a350-900.jpg",
+          "path": "fleet-a350-900.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "fleet-777f.jpg",
+          "path": "fleet-777f.jpg",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "useEnhancedTooltips": true,
+    "allowChangeFilterTypes": true
+  }
+}

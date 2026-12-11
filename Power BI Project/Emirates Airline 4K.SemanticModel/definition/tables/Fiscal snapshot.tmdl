@@ -1,0 +1,29 @@
+table 'Fiscal snapshot'
+
+	column 'Fiscal year'
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Fiscal year]
+		sortByColumn: 'Year end'
+
+	column 'Year end'
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year end]
+		isHidden
+
+	partition 'Fiscal snapshot' = calculated
+		mode: import
+		source =
+			DATATABLE("Fiscal year", STRING, "Year end", INTEGER, {
+					{"2025–26", 2026},
+					{"2024–25", 2025},
+					{"2023–24", 2024},
+					{"2022–23", 2023},
+					{"2021–22", 2022},
+					{"2020–21", 2021},
+					{"2019–20", 2020},
+					{"2018–19", 2019},
+					{"2017–18", 2018},
+					{"2016–17", 2017}
+			})

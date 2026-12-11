@@ -1,0 +1,31 @@
+{
+  "name": "Emirates",
+  "dataColors": [
+    "#D71920",
+    "#252523",
+    "#616366",
+    "#A5A7A9",
+    "#E2E3E4"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#252523",
+  "tableAccent": "#D71920",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI",
+      "color": "#252523"
+    },
+    "title": {
+      "fontFace": "Segoe UI",
+      "color": "#252523"
+    },
+    "header": {
+      "fontFace": "Segoe UI",
+      "color": "#252523"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#252523"
+    }
+  }
+}

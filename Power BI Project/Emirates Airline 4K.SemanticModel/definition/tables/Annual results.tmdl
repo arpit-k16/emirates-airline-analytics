@@ -1,0 +1,161 @@
+table 'Annual results'
+
+	measure 'Revenue' = DIVIDE(SELECTEDVALUE('Annual results'[Revenue AED m]), 1000)
+		formatString: 0.0" bn";-0.0" bn";0.0" bn"
+
+	measure 'KPI Revenue' = VAR Yr = MAX('Fiscal snapshot'[Year end]) RETURN CALCULATE([Revenue], REMOVEFILTERS('Annual results'), 'Annual results'[Year end] = Yr)
+		formatString: 0.0" bn";-0.0" bn";0.0" bn"
+
+	measure 'KPI Revenue change' = VAR Yr = MAX('Fiscal snapshot'[Year end]) VAR NowValue = [KPI Revenue] VAR PriorValue = CALCULATE([Revenue], REMOVEFILTERS('Annual results'), 'Annual results'[Year end] = Yr - 1) RETURN IF(ISBLANK(PriorValue), "Prior year unavailable", FORMAT(DIVIDE(NowValue - PriorValue, PriorValue), "+0.0%;-0.0%;0.0%") & " vs prior year")
+
+	measure 'Profit after tax' = DIVIDE(SELECTEDVALUE('Annual results'[Profit after tax AED m]), 1000)
+		formatString: 0.0" bn";-0.0" bn";0.0" bn"
+
+	measure 'KPI Profit after tax' = VAR Yr = MAX('Fiscal snapshot'[Year end]) RETURN CALCULATE([Profit after tax], REMOVEFILTERS('Annual results'), 'Annual results'[Year end] = Yr)
+		formatString: 0.0" bn";-0.0" bn";0.0" bn"
+
+	measure 'KPI Profit after tax change' = VAR Yr = MAX('Fiscal snapshot'[Year end]) VAR NowValue = [KPI Profit after tax] VAR PriorValue = CALCULATE([Profit after tax], REMOVEFILTERS('Annual results'), 'Annual results'[Year end] = Yr - 1) RETURN IF(ISBLANK(PriorValue), "Prior year unavailable", FORMAT(NowValue - PriorValue, "+0.00"" bn"";-0.00"" bn"";0.00"" bn""") & " vs prior year")
+
+	measure 'Profit before tax' = DIVIDE(SELECTEDVALUE('Annual results'[Profit before tax AED m]), 1000)
+		formatString: 0.0" bn";-0.0" bn";0.0" bn"
+
+	measure 'Profit margin' = DIVIDE(SELECTEDVALUE('Annual results'[Profit margin pct]), 100)
+		formatString: 0.0%;-0.0%;0.0%
+
+	measure 'KPI Profit margin' = VAR Yr = MAX('Fiscal snapshot'[Year end]) RETURN CALCULATE([Profit margin], REMOVEFILTERS('Annual results'), 'Annual results'[Year end] = Yr)
+		formatString: 0.0%;-0.0%;0.0%
+
+	measure 'KPI Profit margin change' = VAR Yr = MAX('Fiscal snapshot'[Year end]) VAR NowValue = [KPI Profit margin] VAR PriorValue = CALCULATE([Profit margin], REMOVEFILTERS('Annual results'), 'Annual results'[Year end] = Yr - 1) RETURN IF(ISBLANK(PriorValue), "Prior year unavailable", FORMAT((NowValue - PriorValue) * 100, "+0.0"" pts"";-0.0"" pts"";0.0"" pts""") & " vs prior year")
+
+	measure 'Passengers' = DIVIDE(SELECTEDVALUE('Annual results'[Passengers thousands]), 1000)
+		formatString: 0.0" m"
+
+	measure 'KPI Passengers' = VAR Yr = MAX('Fiscal snapshot'[Year end]) RETURN CALCULATE([Passengers], REMOVEFILTERS('Annual results'), 'Annual results'[Year end] = Yr)
+		formatString: 0.0" m"
+
+	measure 'KPI Passengers change' = VAR Yr = MAX('Fiscal snapshot'[Year end]) VAR NowValue = [KPI Passengers] VAR PriorValue = CALCULATE([Passengers], REMOVEFILTERS('Annual results'), 'Annual results'[Year end] = Yr - 1) RETURN IF(ISBLANK(PriorValue), "Prior year unavailable", FORMAT(DIVIDE(NowValue - PriorValue, PriorValue), "+0.0%;-0.0%;0.0%") & " vs prior year")
+
+	measure 'Passenger seat factor' = DIVIDE(SELECTEDVALUE('Annual results'[Seat factor pct]), 100)
+		formatString: 0.0%;-0.0%;0.0%
+
+	measure 'KPI Passenger seat factor' = VAR Yr = MAX('Fiscal snapshot'[Year end]) RETURN CALCULATE([Passenger seat factor], REMOVEFILTERS('Annual results'), 'Annual results'[Year end] = Yr)
+		formatString: 0.0%;-0.0%;0.0%
+
+	measure 'KPI Passenger seat factor change' = VAR Yr = MAX('Fiscal snapshot'[Year end]) VAR NowValue = [KPI Passenger seat factor] VAR PriorValue = CALCULATE([Passenger seat factor], REMOVEFILTERS('Annual results'), 'Annual results'[Year end] = Yr - 1) RETURN IF(ISBLANK(PriorValue), "Prior year unavailable", FORMAT((NowValue - PriorValue) * 100, "+0.0"" pts"";-0.0"" pts"";0.0"" pts""") & " vs prior year")
+
+	measure 'Cargo carried' = DIVIDE(SELECTEDVALUE('Annual results'[Cargo thousand tonnes]), 1000)
+		formatString: 0.0" m"
+
+	measure 'KPI Cargo carried' = VAR Yr = MAX('Fiscal snapshot'[Year end]) RETURN CALCULATE([Cargo carried], REMOVEFILTERS('Annual results'), 'Annual results'[Year end] = Yr)
+		formatString: 0.0" m"
+
+	measure 'KPI Cargo carried change' = VAR Yr = MAX('Fiscal snapshot'[Year end]) VAR NowValue = [KPI Cargo carried] VAR PriorValue = CALCULATE([Cargo carried], REMOVEFILTERS('Annual results'), 'Annual results'[Year end] = Yr - 1) RETURN IF(ISBLANK(PriorValue), "Prior year unavailable", FORMAT(DIVIDE(NowValue - PriorValue, PriorValue), "+0.0%;-0.0%;0.0%") & " vs prior year")
+
+	measure 'Seat capacity' = DIVIDE(SELECTEDVALUE('Annual results'[Available seat km m]), 1000)
+		formatString: 0.0" bn";-0.0" bn";0.0" bn"
+
+	measure 'Aircraft' = SELECTEDVALUE('Annual results'[Aircraft count])
+		formatString: #,0
+
+	measure 'KPI Aircraft' = VAR Yr = MAX('Fiscal snapshot'[Year end]) RETURN CALCULATE([Aircraft], REMOVEFILTERS('Annual results'), 'Annual results'[Year end] = Yr)
+		formatString: #,0
+
+	measure 'KPI Aircraft change' = VAR Yr = MAX('Fiscal snapshot'[Year end]) VAR NowValue = [KPI Aircraft] VAR PriorValue = CALCULATE([Aircraft], REMOVEFILTERS('Annual results'), 'Annual results'[Year end] = Yr - 1) RETURN IF(ISBLANK(PriorValue), "Prior year unavailable", FORMAT(NowValue - PriorValue, "+#,0;-#,0;0") & " vs prior year")
+
+	measure 'Destinations' = SELECTEDVALUE('Annual results'[Destination count])
+		formatString: #,0
+
+	measure 'KPI Destinations' = VAR Yr = MAX('Fiscal snapshot'[Year end]) RETURN CALCULATE([Destinations], REMOVEFILTERS('Annual results'), 'Annual results'[Year end] = Yr)
+		formatString: #,0
+
+	measure 'KPI Destinations change' = VAR Yr = MAX('Fiscal snapshot'[Year end]) VAR NowValue = [KPI Destinations] VAR PriorValue = CALCULATE([Destinations], REMOVEFILTERS('Annual results'), 'Annual results'[Year end] = Yr - 1) RETURN IF(ISBLANK(PriorValue), "Prior year unavailable", FORMAT(NowValue - PriorValue, "+#,0;-#,0;0") & " vs prior year")
+
+	measure 'Selected fiscal year' = VAR Yr = MAX('Fiscal snapshot'[Year end]) RETURN CALCULATE(SELECTEDVALUE('Fiscal snapshot'[Fiscal year]), REMOVEFILTERS('Fiscal snapshot'), 'Fiscal snapshot'[Year end] = Yr)
+
+	column 'Fiscal year'
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Fiscal year]
+		sortByColumn: 'Year end'
+
+	column 'Year end'
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year end]
+		isHidden
+
+	column 'Revenue AED m'
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Revenue AED m]
+		isHidden
+
+	column 'Profit before tax AED m'
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Profit before tax AED m]
+		isHidden
+
+	column 'Profit after tax AED m'
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Profit after tax AED m]
+		isHidden
+
+	column 'Profit margin pct'
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Profit margin pct]
+		isHidden
+
+	column 'Passengers thousands'
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Passengers thousands]
+		isHidden
+
+	column 'Seat factor pct'
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Seat factor pct]
+		isHidden
+
+	column 'Cargo thousand tonnes'
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Cargo thousand tonnes]
+		isHidden
+
+	column 'Available seat km m'
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Available seat km m]
+		isHidden
+
+	column 'Aircraft count'
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Aircraft count]
+		isHidden
+
+	column 'Destination count'
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Destination count]
+		isHidden
+
+	partition 'Annual results' = calculated
+		mode: import
+		source =
+			DATATABLE("Fiscal year", STRING, "Year end", INTEGER, "Revenue AED m", INTEGER, "Profit before tax AED m", INTEGER, "Profit after tax AED m", INTEGER, "Profit margin pct", DOUBLE, "Passengers thousands", INTEGER, "Seat factor pct", DOUBLE, "Cargo thousand tonnes", INTEGER, "Available seat km m", INTEGER, "Aircraft count", INTEGER, "Destination count", INTEGER, {
+					{"2025–26", 2026, 130851, 22750, 19666, 15.0, 53221, 78.4, 2397, 355963, 277, 152},
+					{"2024–25", 2025, 127936, 21172, 19067, 14.9, 53680, 78.9, 2338, 359479, 260, 148},
+					{"2023–24", 2024, 121221, 17654, 17233, 14.2, 51924, 79.9, 2176, 344720, 260, 151},
+					{"2022–23", 2023, 107356, 10870, 10581, 9.9, 43626, 79.5, 1849, 284044, 260, 150},
+					{"2021–22", 2022, 59180, -3803, -3917, -6.6, 19562, 58.6, 2139, 159962, 262, 152},
+					{"2020–21", 2021, 30927, -20300, -20279, -65.6, 6553, 44.3, 1873, 64062, 259, 157},
+					{"2019–20", 2020, 91972, 1254, 1056, 1.1, 56162, 78.5, 2389, 367153, 270, 157},
+					{"2018–19", 2019, 97907, 1087, 871, 0.9, 58601, 76.8, 2659, 390775, 270, 158},
+					{"2017–18", 2018, 92322, 3023, 2796, 3.0, 58485, 77.5, 2623, 377060, 268, 157},
+					{"2016–17", 2017, 85083, 1490, 1250, 1.5, 56076, 75.1, 2577, 368102, 259, 156}
+			})

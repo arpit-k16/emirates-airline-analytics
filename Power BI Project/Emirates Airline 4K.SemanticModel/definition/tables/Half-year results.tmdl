@@ -1,0 +1,105 @@
+table 'Half-year results'
+
+	measure 'H1 Revenue' = SELECTEDVALUE('Half-year results'[Revenue AED bn])
+		formatString: 0.0" bn";-0.0" bn";0.0" bn"
+
+	measure 'KPI H1 Revenue' = CALCULATE([H1 Revenue], REMOVEFILTERS('Half-year results'), 'Half-year results'[End calendar year] = 2026)
+		formatString: 0.0" bn";-0.0" bn";0.0" bn"
+
+	measure 'H1 Profit before tax' = SELECTEDVALUE('Half-year results'[Profit before tax AED bn])
+		formatString: 0.0" bn";-0.0" bn";0.0" bn"
+
+	measure 'KPI H1 Profit before tax' = CALCULATE([H1 Profit before tax], REMOVEFILTERS('Half-year results'), 'Half-year results'[End calendar year] = 2026)
+		formatString: 0.0" bn";-0.0" bn";0.0" bn"
+
+	measure 'H1 Passengers' = SELECTEDVALUE('Half-year results'[Passengers m])
+		formatString: 0.0" m"
+
+	measure 'KPI H1 Passengers' = CALCULATE([H1 Passengers], REMOVEFILTERS('Half-year results'), 'Half-year results'[End calendar year] = 2026)
+		formatString: 0.0" m"
+
+	measure 'H1 Passenger seat factor' = DIVIDE(SELECTEDVALUE('Half-year results'[Seat factor pct]), 100)
+		formatString: 0.0%;-0.0%;0.0%
+
+	measure 'KPI H1 Passenger seat factor' = CALCULATE([H1 Passenger seat factor], REMOVEFILTERS('Half-year results'), 'Half-year results'[End calendar year] = 2026)
+		formatString: 0.0%;-0.0%;0.0%
+
+	measure 'H1 Profit after tax' = SELECTEDVALUE('Half-year results'[Profit after tax AED bn])
+		formatString: 0.0" bn";-0.0" bn";0.0" bn"
+
+	measure 'H1 EBITDA' = SELECTEDVALUE('Half-year results'[EBITDA AED bn])
+		formatString: 0.0" bn";-0.0" bn";0.0" bn"
+
+	measure 'H1 Overall capacity' = SELECTEDVALUE('Half-year results'[Available tonne km bn])
+		formatString: 0.0" bn";-0.0" bn";0.0" bn"
+
+	measure 'H1 Airports' = SELECTEDVALUE('Half-year results'[Airport count])
+		formatString: #,0
+
+	column 'Half-year'
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Half-year]
+		sortByColumn: 'End calendar year'
+
+	column 'End calendar year'
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [End calendar year]
+		isHidden
+
+	column 'Revenue AED bn'
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Revenue AED bn]
+		isHidden
+
+	column 'Profit before tax AED bn'
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Profit before tax AED bn]
+		isHidden
+
+	column 'Profit after tax AED bn'
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Profit after tax AED bn]
+		isHidden
+
+	column 'EBITDA AED bn'
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [EBITDA AED bn]
+		isHidden
+
+	column 'Passengers m'
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Passengers m]
+		isHidden
+
+	column 'Seat factor pct'
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Seat factor pct]
+		isHidden
+
+	column 'Available tonne km bn'
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Available tonne km bn]
+		isHidden
+
+	column 'Airport count'
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Airport count]
+		isHidden
+
+	partition 'Half-year results' = calculated
+		mode: import
+		source =
+			DATATABLE("Half-year", STRING, "End calendar year", INTEGER, "Revenue AED bn", DOUBLE, "Profit before tax AED bn", DOUBLE, "Profit after tax AED bn", DOUBLE, "EBITDA AED bn", DOUBLE, "Passengers m", DOUBLE, "Seat factor pct", DOUBLE, "Available tonne km bn", DOUBLE, "Airport count", INTEGER, {
+					{"H1 2025–26", 2025, 65.6, 11.4, 9.9, 19.7, 27.8, 79.5, 31.3, 153},
+					{"H1 2026–27", 2026, 56.9, 3.7, 3.3, 11.5, 21.8, 72.0, 28.2, 150}
+			})

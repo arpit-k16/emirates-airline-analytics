@@ -1,0 +1,8 @@
+/_build/
+/.chart-data-*/
+**/.pbi/
+**/__pycache__/
+*.tmp
+~$*
+Thumbs.db
+desktop.ini
